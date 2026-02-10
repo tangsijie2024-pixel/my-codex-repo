@@ -63,9 +63,16 @@
       <section class="panel">
         <h2>2) 塔罗抽牌与解释</h2>
         <div class="draw-controls">
-          <p id="draw-hint">点击下方按钮，抽取 3 张牌（过去 / 现在 / 指引）。</p>
-          <button id="draw-btn" class="btn-secondary" disabled>抽牌</button>
+          <p id="draw-hint">先点击“抽牌”，再从牌堆中依次选择 3 张牌。</p>
+          <div class="action-row">
+            <button id="draw-btn" class="btn-secondary" disabled>抽牌</button>
+            <button id="reveal-btn" class="btn-secondary" disabled>揭示牌义</button>
+            <button id="reset-btn" class="btn-ghost" disabled>重抽</button>
+          </div>
+          <p id="pick-progress" class="muted-text">已选择 0 / 3</p>
         </div>
+
+        <div id="deck" class="deck" aria-label="tarot deck"></div>
         <div id="cards" class="cards"></div>
         <article id="support" class="support"></article>
       </section>
@@ -92,13 +99,16 @@
     </main>
 
     <template id="card-template">
-      <div class="card tarot-card">
-        <div class="card-face">
-          <h3 class="card-title"></h3>
-          <p class="card-position"></p>
-          <p class="card-meaning"></p>
+      <button class="card tarot-card" type="button">
+        <div class="card-inner">
+          <div class="card-front">
+            <h3 class="card-title"></h3>
+            <p class="card-position"></p>
+            <p class="card-meaning"></p>
+          </div>
+          <div class="card-back">✦ TAROT ✦</div>
         </div>
-      </div>
+      </button>
     </template>
 
     <script src="app.js"></script>
