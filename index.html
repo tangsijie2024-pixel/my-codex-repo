@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tarot Mood Demo | 每日心情塔罗</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="stars"></div>
+    <main class="app-shell">
+      <header class="hero">
+        <h1>🃏 每日心情塔罗 Demo</h1>
+        <p>通过抽牌洞察情绪、压力与机会，并获得温和的心理支持建议。</p>
+      </header>
+
+      <section class="panel">
+        <h2>1) 输入与个性化设置</h2>
+        <form id="reading-form" class="grid-form">
+          <label>
+            语言 / Language
+            <select id="language">
+              <option value="zh">中文</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+
+          <label>
+            测算日期与时间
+            <input id="reading-date" type="datetime-local" required />
+          </label>
+
+          <label>
+            心情标签
+            <select id="mood-tag" required>
+              <option value="开心">开心</option>
+              <option value="焦虑">焦虑</option>
+              <option value="期待">期待</option>
+              <option value="平静">平静</option>
+              <option value="疲惫">疲惫</option>
+            </select>
+          </label>
+
+          <label class="full-width">
+            个性化问题
+            <textarea
+              id="question"
+              rows="3"
+              placeholder="例如：今天我会遇到什么挑战？"
+              required
+            ></textarea>
+          </label>
+
+          <label class="checkbox-row">
+            <input id="daily-notify" type="checkbox" />
+            启用每日提醒（Demo 中为浏览器内提醒）
+          </label>
+
+          <button type="submit" class="btn-primary">开始抽牌</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>2) 塔罗抽牌与解释</h2>
+        <div class="draw-controls">
+          <p id="draw-hint">先点击“抽牌”，再从牌堆中依次选择 3 张牌。</p>
+          <div class="action-row">
+            <button id="draw-btn" class="btn-secondary" disabled>抽牌</button>
+            <button id="reveal-btn" class="btn-secondary" disabled>揭示牌义</button>
+            <button id="reset-btn" class="btn-ghost" disabled>重抽</button>
+          </div>
+          <p id="pick-progress" class="muted-text">已选择 0 / 3</p>
+        </div>
+
+        <div id="deck" class="deck" aria-label="tarot deck"></div>
+        <div id="cards" class="cards"></div>
+        <article id="support" class="support"></article>
+      </section>
+
+      <section class="panel">
+        <h2>3) 反馈、分享与社交</h2>
+        <div class="social-actions">
+          <button id="share-btn" class="btn-secondary" disabled>分享解读</button>
+          <button id="copy-btn" class="btn-secondary" disabled>复制结果</button>
+        </div>
+
+        <label class="full-width">
+          留下你的反馈
+          <textarea id="comment" rows="2" placeholder="今天的解读是否有帮助？"></textarea>
+        </label>
+        <button id="save-comment" class="btn-primary">保存反馈</button>
+        <ul id="comment-list" class="comment-list"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>4) 数据分析与持续优化（本地演示）</h2>
+        <div id="history"></div>
+      </section>
+    </main>
+
+    <template id="card-template">
+      <button class="card tarot-card" type="button">
+        <div class="card-inner">
+          <div class="card-front">
+            <h3 class="card-title"></h3>
+            <p class="card-position"></p>
+            <p class="card-meaning"></p>
+          </div>
+          <div class="card-back">✦ TAROT ✦</div>
+        </div>
+      </button>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
